@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Casa Guero: loafers, part by part</title>
+<meta name="description" content="Casa Guero. Loafers where you can read what each part is made of.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Tokens: straight from design.md. Change the look here, in one place. */
+:root{
+  --canvas:#F4F1EC; --ink:#1E1B18; --cocoa:#4A3326; --sand:#CDBB9F; --bordeaux:#6B2230;
+  --surface-1:#FAF8F4; --surface-2:#EBE5DB;
+  --text-2:rgba(30,27,24,.74); --text-q:rgba(30,27,24,.62);
+  --line:rgba(30,27,24,.12); --line-strong:rgba(30,27,24,.28);
+  --on-dark:#F4F1EC; --on-dark-2:rgba(244,241,236,.76); --on-dark-q:rgba(244,241,236,.6);
+  --display:'Newsreader',Georgia,serif; --body:'Inter',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --radius:6px; --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--canvas);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* Type */
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-q)}
+h1,h2,h3{font-family:var(--display);font-weight:400}
+h1{font-size:clamp(44px,8vw,96px);line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(34px,5vw,56px);line-height:1.12;letter-spacing:-.005em}
+h3{font-size:24px;line-height:1.25}
+em{font-style:italic;color:var(--cocoa)}
+.lede{font-size:20px;line-height:1.55;color:var(--text-2);max-width:62ch}
+p{max-width:68ch}
+
+/* Nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(244,241,236,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.wordmark{font-family:var(--display);font-weight:500;font-size:22px;text-decoration:none;letter-spacing:.005em;display:inline-flex;align-items:center;min-height:44px}
+.nav ul{display:flex;gap:28px;list-style:none}
+.nav ul a{font-size:14px;text-decoration:none;color:var(--text-2);display:inline-flex;align-items:center;min-height:44px}
+.nav ul a:hover{color:var(--ink)}
+
+/* Buttons and chips */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:13px 26px;border-radius:3px;border:1px solid var(--bordeaux);background:var(--bordeaux);color:var(--canvas);font:500 15px var(--body);text-decoration:none;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:8px;font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line-strong);border-radius:999px;padding:5px 12px;color:var(--text-2)}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.chip.mfr::before{background:var(--sand)}
+.chip.open{color:var(--bordeaux);border-color:var(--bordeaux)}
+.chip.open::before{background:var(--bordeaux)}
+.ph{display:inline-block;font:400 12px/1.5 var(--mono);background:var(--sand);color:var(--ink);padding:2px 8px;border-radius:3px;max-width:100%}
+
+/* Hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:var(--surface-2)}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(244,241,236,.94) 0%,rgba(244,241,236,.82) 34%,rgba(244,241,236,.18) 62%,rgba(244,241,236,0) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:96px;padding-bottom:96px}
+.hero h1{margin:20px 0 24px;max-width:11ch}
+.hero .lede{margin-bottom:36px;max-width:30ch}
+.hero .caption{position:absolute;z-index:2;right:24px;bottom:16px;font:400 11px var(--mono);letter-spacing:.06em;color:var(--ink);background:rgba(244,241,236,.78);padding:4px 10px;border-radius:3px}
+
+/* Sections */
+section{padding:96px 0;position:relative}
+section.alt{background:var(--surface-2)}
+section .head{margin-bottom:48px}
+section .head h2{margin:16px 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:var(--surface-1);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.card.featured{background:var(--surface-2);border-color:var(--line-strong);box-shadow:0 12px 30px -18px rgba(30,27,24,.35)}
+section.alt .card{background:var(--surface-1)}
+.card h3{margin:10px 0 12px}
+.card p{color:var(--text-2)}
+.card .colours{margin-top:14px;font-size:15px;color:var(--text-2)}
+.card .colours b{font-weight:500;color:var(--ink)}
+.figure{margin-bottom:20px;border-radius:var(--radius);overflow:hidden;background:var(--surface-2);position:relative}
+.figure img{width:100%;height:260px;object-fit:cover;object-position:78% 70%}
+.figure.photo img{height:auto;object-fit:contain;object-position:center}
+.figure.empty{height:260px;display:flex;align-items:center;justify-content:center;border:1px dashed var(--line-strong);padding:20px;text-align:center}
+.figure figcaption{font:400 11px var(--mono);letter-spacing:.04em;color:var(--text-q);padding:8px 2px 0}
+
+/* Label rows: the signature element */
+.rows{margin:16px 0 20px}
+.row{display:grid;grid-template-columns:120px 1fr;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row .part{font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-q)}
+.row .mat{font-family:var(--display);font-size:22px;line-height:1.25}
+.note{margin-top:28px;color:var(--text-2)}
+
+/* Price */
+.numeral{font-family:var(--display);font-style:italic;color:var(--cocoa);font-size:clamp(56px,8vw,88px);line-height:1}
+.price .label{font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-q);margin-bottom:12px}
+.price .vat{font-size:14px;color:var(--text-q);margin-top:8px}
+.buy{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+
+/* Footer: dark section carries the badge */
+footer{background:var(--ink);color:var(--on-dark);padding:80px 0 56px;position:relative;overflow:hidden}
+footer::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 85% 0%,rgba(205,187,159,.12),transparent 70%),radial-gradient(ellipse 50% 60% at 5% 100%,rgba(74,51,38,.5),transparent 70%);pointer-events:none}
+footer .wrap{position:relative;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:56px;align-items:center}
+footer img{width:100%;height:auto;border-radius:var(--radius)}
+footer .wordmark{font-size:26px;color:var(--on-dark)}
+footer p{color:var(--on-dark-2);margin-top:14px;font-size:15px}
+footer .ph{margin-top:18px}
+
+/* Reveal: only hidden when JS is on; shown once, never replayed */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.js .reveal.in{opacity:1;transform:none}
+.js .hero .reveal{transition-duration:.5s}
+.js .hero .reveal:nth-child(2){transition-delay:.06s}
+.js .hero .reveal:nth-child(3){transition-delay:.12s}
+.js .hero .reveal:nth-child(4){transition-delay:.18s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none !important}
+  .btn{transition:none}
+}
+
+@media (max-width:820px){
+  section{padding:64px 0}
+  .grid{grid-template-columns:1fr}
+  .nav ul{gap:16px}
+  .nav ul li:nth-child(n+3):not(:last-child){display:none}
+  .hero::after{background:linear-gradient(180deg,rgba(244,241,236,.9) 0%,rgba(244,241,236,.78) 55%,rgba(244,241,236,.35) 100%)}
+  .hero h1{max-width:none}
+  footer .wrap{grid-template-columns:1fr;gap:32px}
+  .row{grid-template-columns:96px 1fr}
+}
+@media (max-width:480px){
+  .nav ul li:not(:last-child){display:none}
+  .wrap{padding:0 20px}
+  .row{grid-template-columns:1fr;gap:2px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="wordmark" href="#top">Casa Guero</a>
+    <ul>
+      <li><a href="#models">Models</a></li>
+      <li><a href="#parts">Parts</a></li>
+      <li><a href="#care">Size &amp; care</a></li>
+      <li><a href="#returns">Returns</a></li>
+      <li><a href="#buy">Buy</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- 1 · HERO -->
+<header class="hero">
+  <video autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg" aria-hidden="true">
+    <source src="assets/hero-loop.mp4" type="video/mp4">
+  </video>
+  <div class="wrap">
+    <p class="eyebrow reveal">Men and women</p>
+    <h1 class="reveal">Loafers, <em>labelled</em> per part.</h1>
+    <p class="lede reveal">Loafers where you can read what each part is made of.</p>
+    <a class="btn reveal" href="#models">See the two models</a>
+  </div>
+  <p class="caption">Illustration. Not a photo of the finished product.</p>
+</header>
+
+<!-- 2 · THE TWO MODELS -->
+<section id="models">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">02 · The models</p>
+      <h2>Two models, two <em>shapes</em>.</h2>
+      <p class="lede">The shape and the colours. The materials come next.</p>
+    </div>
+    <div class="grid">
+      <article class="card featured reveal">
+        <figure class="figure photo">
+          <img src="assets/models/men-style11-hd.jpg" alt="The manufacturer's catalogue photo of a pair of black closed-toe loafers with a crocodile print and a white sole" loading="lazy">
+          <figcaption>Manufacturer's catalogue photo, enlarged with AI. Not a photo of the finished product.</figcaption>
+        </figure>
+        <p class="eyebrow">Men</p>
+        <h3>Closed toe</h3>
+        <p>A loafer with a closed toe.</p>
+        <p class="colours"><b>Colours:</b> black. Pale grey <span class="ph">[PLACEHOLDER: confirm the colour name and that the manufacturer can deliver it]</span></p>
+      </article>
+      <article class="card reveal">
+        <figure class="figure photo">
+          <img src="assets/models/women-model3.jpg" alt="The manufacturer's catalogue photo of suede slipper-loafers in sand, black and dark brown" loading="lazy">
+          <figcaption>Manufacturer's catalogue photo, with the manufacturer's metal charm. Not a photo of the finished product.</figcaption>
+        </figure>
+        <p class="eyebrow">Women</p>
+        <h3>No heel counter</h3>
+        <p>A slipper-loafer. No fur.</p>
+        <p class="colours"><b>Colours:</b> bordeaux, sand, dark brown. <span class="ph">[PLACEHOLDER: fourth colour, black or blue, to confirm]</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · PART BY PART -->
+<section id="parts" class="alt">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">03 · Parts</p>
+      <h2>Every part, <em>named</em>.</h2>
+      <p class="lede">Shoes sold in the EU carry a label naming the upper, the lining and insole, and the sole. Here it is, in plain words.</p>
+    </div>
+    <div class="grid">
+      <article class="card reveal">
+        <p class="eyebrow">Men</p>
+        <div class="rows">
+          <div class="row"><span class="part">Upper</span><span class="mat">Cow leather with a crocodile print</span></div>
+          <div class="row"><span class="part">Lining</span><span class="mat">Sheepskin</span></div>
+          <div class="row"><span class="part">Insole</span><span class="mat">Cow leather</span></div>
+          <div class="row"><span class="part">Sole</span><span class="mat">Rubber</span></div>
+        </div>
+        <span class="chip mfr">According to the manufacturer</span>
+      </article>
+      <article class="card reveal">
+        <p class="eyebrow">Women</p>
+        <div class="rows">
+          <div class="row"><span class="part">Upper</span><span class="mat">Goat suede</span></div>
+          <div class="row"><span class="part">Lining</span><span class="mat">Sheepskin</span></div>
+          <div class="row"><span class="part">Insole</span><span class="mat">Cow leather</span></div>
+          <div class="row"><span class="part">Sole</span><span class="mat">Rubber</span></div>
+        </div>
+        <span class="chip mfr">According to the manufacturer</span>
+      </article>
+    </div>
+    <p class="note reveal">Not yet tested by us. We check the samples before we sell.</p>
+  </div>
+</section>
+
+<!-- 4 · SIZE AND CARE -->
+<section id="care">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">04 · Size and care</p>
+      <h2>Loafers <em>stretch</em>.</h2>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+      <article class="card reveal">
+        <p class="eyebrow">Size</p>
+        <h3>Pick the size</h3>
+        <p>Size advice per model: <span class="ph">[PLACEHOLDER: size advice, after the samples are fitted]</span> If it doesn't fit, see returns.</p>
+      </article>
+      <article class="card reveal">
+        <p class="eyebrow">Suede</p>
+        <h3>Suede stains. Protect it.</h3>
+        <p>Suede stains and is not made for rain. Protect it with a spray before you wear it for the first time.</p>
+      </article>
+      <article class="card reveal">
+        <p class="eyebrow">Sole</p>
+        <h3>Rubber wears</h3>
+        <p>A rubber sole wears down with daily walking. <span class="ph">[PLACEHOLDER: sole test result, nothing promised until tested]</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · RETURNS -->
+<section id="returns" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">05 · Returns</p>
+      <h2>Thirty days to <em>decide</em>.</h2>
+    </div>
+    <article class="card featured" style="max-width:760px">
+      <p>You have 30 days to send a pair back. You pay the return shipping, unless the pair is faulty or the wrong one. You can exchange for another size; you pay the shipping of the exchange.</p>
+      <p style="margin-top:18px"><span class="chip open">Wording not checked by a lawyer</span> <span class="ph">[PLACEHOLDER: final returns copy]</span></p>
+    </article>
+  </div>
+</section>
+
+<!-- 6 · PRICE AND BUYING -->
+<section id="buy">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">06 · Buy</p>
+      <h2>€259. €249. <em>VAT</em> included.</h2>
+    </div>
+    <div class="grid">
+      <article class="card price">
+        <p class="label">Men · crocodile print on cow leather</p>
+        <p class="numeral">€259</p>
+        <p class="vat">VAT included</p>
+      </article>
+      <article class="card price">
+        <p class="label">Women · suede slipper-loafer</p>
+        <p class="numeral">€249</p>
+        <p class="vat">VAT included</p>
+      </article>
+    </div>
+    <div class="buy">
+      <span class="chip open">Not on sale yet</span>
+      <span class="ph">[PLACEHOLDER: CTA copy and destination; no webshop exists yet]</span>
+      <span class="ph">[PLACEHOLDER: shipping cost and delivery time]</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo.png" alt="Casa Guero logo: a gold oval badge with a CG monogram on dark crocodile-pattern leather" loading="lazy">
+    <div>
+      <a class="wordmark" href="#top">Casa Guero</a>
+      <p>Questions about a pair: <span class="ph">[PLACEHOLDER: contact address]</span></p>
+      <span class="ph">[PLACEHOLDER: company details (name, address, registration number); check what a webshop must show before launch]</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || reduce) { els.forEach(function(e){e.classList.add('in')}); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script>
+<script>
+/* Reduced motion: the hero video stays on its poster frame. */
+(function(){ var v=document.querySelector('.hero video'); if(v&&matchMedia('(prefers-reduced-motion: reduce)').matches){ v.removeAttribute('autoplay'); v.pause(); } })();
+</script>
+</body>
+</html>
